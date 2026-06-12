@@ -1,0 +1,14 @@
+# Бэкапы и временные файлы
+_backup/
+*.bak
+*.tmp
+*.zip
+
+# ОС
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редакторы
+.vscode/
+.idea/
