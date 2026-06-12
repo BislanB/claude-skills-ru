@@ -23,6 +23,18 @@ By default an LLM gives you the **statistical average of its training data** —
 
 The skills work in **Claude Code** (CLI/IDE) and through the **Claude API / Agent SDK**.
 
+### Quick install (recommended)
+
+Using the [`skills`](https://skills.sh) CLI — no clone, no manual copying:
+
+```bash
+npx skills add BislanB/claude-skills-ru
+```
+
+It fetches both skills and drops them into the right folder for your agent automatically.
+
+### Manual install
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/BislanB/claude-skills-ru.git
