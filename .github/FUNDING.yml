@@ -1,7 +1,7 @@
-# Кнопка «Sponsor» в шапке репозитория.
-# GitHub Sponsors нужно сначала активировать: https://github.com/sponsors
+# "Sponsor" button in the repository header.
+# GitHub Sponsors must be activated first: https://github.com/sponsors
 github: [BislanB]
 
-# Boosty (работает с российскими картами).
-# ВАЖНО: проверь, что адрес ниже верный — поправь, если нужно.
+# Boosty (works with Russian cards).
+# IMPORTANT: make sure the URL below is correct — fix it if needed.
 custom: ["https://boosty.to/neuromisha"]

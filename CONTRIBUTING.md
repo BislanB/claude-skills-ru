@@ -1,49 +1,51 @@
-# Контрибьют
+# Contributing
 
-Спасибо, что хочешь помочь! Правила простые.
+Thanks for wanting to help! The rules are simple.
 
-## Что приветствуется
+## What's welcome
 
-- **Баги и неточности** в скиллах — открой [issue](https://github.com/BislanB/claude-skills-ru/issues) с примером входа и того, что пошло не так.
-- **Новые паттерны** для `humanizer-ru` (живые конструкции, стоп-слова, кальки) — с примером «было → стало».
-- **Новые приёмы** для `creativity` — с конкретным примером, где приём даёт неочевидный результат.
-- **Новые скиллы** в коллекцию — если они в духе проекта (живой результат, а не обёртка над промптом).
+- **Bugs and inaccuracies** in the skills — open an [issue](https://github.com/BislanB/claude-skills-ru/issues) with an example input and what went wrong.
+- **New patterns** for `humanizer-ru` (living constructions, stop-words, calques) — with a "before → after" example.
+- **New techniques** for `creativity` — with a concrete example where the technique yields a non-obvious result.
+- **New skills** for the collection — if they fit the spirit of the project (a real result, not just a prompt wrapper).
 
-## Как устроен скилл
+## How a skill is structured
 
-Каждый скилл — это папка в `skills/` с файлом `SKILL.md`:
+Each skill is a folder under `skills/` containing a `SKILL.md` file:
 
 ```
-skills/<имя-скилла>/
-├── SKILL.md              # обязательно: frontmatter + инструкции
-└── references/           # опционально: глубокие материалы, которые грузятся по требованию
+skills/<skill-name>/
+├── SKILL.md              # required: frontmatter + instructions
+└── references/           # optional: deep material loaded on demand
     └── *.md
 ```
 
-`SKILL.md` начинается с YAML-фронтматтера:
+`SKILL.md` starts with YAML frontmatter:
 
 ```yaml
 ---
-name: имя-скилла
-description: Когда и зачем вызывать скилл (по этому полю Claude решает, применять ли его).
+name: skill-name
+description: When and why to invoke the skill (Claude uses this field to decide whether to apply it).
 user-invocable: true
-argument-hint: "[что передавать]"
+argument-hint: "[what to pass]"
 ---
 ```
 
-Поле `description` — самое важное: по нему Claude автоматически подбирает скилл. Пиши конкретно, с триггерными словами.
+The `description` field is the most important one: Claude auto-selects the skill based on it. Be specific and include trigger words.
 
-## Процесс
+> Note: `humanizer-ru` is a Russian-language skill — its instructions are intentionally written in Russian because it operates on Russian text. Language-agnostic skills may be written in English.
 
-1. Форкни репозиторий.
-2. Создай ветку: `git checkout -b feature/мой-скилл`.
-3. Внеси изменения, проверь скилл локально (положи в `~/.claude/skills/` и погоняй).
-4. Открой Pull Request с описанием: что добавил и зачем.
+## Process
 
-## Стиль
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/my-skill`.
+3. Make your changes and test the skill locally (drop it into `~/.claude/skills/` and try it out).
+4. Open a Pull Request describing what you added and why.
 
-- Инструкции в `SKILL.md` — на языке скилла (`humanizer-ru` по-русски, универсальные — можно по-английски).
-- Без воды. Скилл должен делать одну вещь хорошо.
-- Каждое правило — с примером.
+## Style
 
-Вопросы — в [Discussions](https://github.com/BislanB/claude-skills-ru/discussions) или [@neuromisha](https://instagram.com/neuromisha).
+- Keep `SKILL.md` instructions in the skill's working language.
+- No fluff. A skill should do one thing well.
+- Every rule comes with an example.
+
+Questions? Open a [Discussion](https://github.com/BislanB/claude-skills-ru/discussions).

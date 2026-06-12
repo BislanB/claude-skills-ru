@@ -1,94 +1,87 @@
-# Claude Skills RU — живой текст и креатив для Claude
+# Claude Skills RU — living text & creative thinking for Claude
 
-> Коллекция авторских [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) для Claude Code и Claude API. Не игрушечные демки, а инструменты, которыми я пользуюсь каждый день.
+> A collection of production-grade [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for Claude Code and the Claude API. Not toy demos — tools I use every day.
 
 <p align="center">
   <a href="https://github.com/BislanB/claude-skills-ru/stargazers"><img src="https://img.shields.io/github/stars/BislanB/claude-skills-ru?style=flat-square" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License"></a>
   <a href="https://github.com/sponsors/BislanB"><img src="https://img.shields.io/badge/sponsor-%E2%9D%A4-ff69b4?style=flat-square" alt="Sponsor"></a>
-  <img src="https://img.shields.io/badge/lang-RU%20%2F%20EN-green?style=flat-square" alt="Language">
 </p>
 
-**English TL;DR:** Two production-grade Claude skills. `humanizer-ru` turns robotic AI text into natural Russian that reads like a human wrote it (built on the classics of Russian editorial style + the actual metrics AI-detectors use). `creativity` is a domain-agnostic creative-thinking engine (TRIZ contradictions, reframing, cross-domain collision) that pushes Claude off the statistically-average answer. Both work in Claude Code and via the API. Drop them in `~/.claude/skills/` and go.
+## Why
 
----
+By default an LLM gives you the **statistical average of its training data** — sterile, recognizable, predictable. These skills break that default in two of the most common tasks:
 
-## Зачем это
-
-LLM по умолчанию выдаёт **среднее по обучающей выборке** — стерильно, узнаваемо, предсказуемо. Эти скиллы ломают дефолт в двух самых частых задачах:
-
-| Скилл | Что делает | Кому |
+| Skill | What it does | For whom |
 |---|---|---|
-| 🖋 **[humanizer-ru](skills/humanizer-ru/)** | Превращает ИИ-текст в живой русский: убирает канцелярит, выравнивает ритм, добавляет авторский голос. Хороший текст проходит детекторы как побочный эффект. | копирайтерам, маркетологам, авторам, всем кто пишет на русском с ИИ |
-| 💡 **[creativity](skills/creativity/)** | Заставляет Claude искать неочевидное решение: банит дефолт, ищет противоречие (ТРИЗ), переформулирует задачу, сталкивает домены. Одно лучшее решение вместо «вот вам 5 вариантов». | разработчикам, продактам, всем кто застрял на «очевидном» решении |
+| 🖋 **[humanizer-ru](skills/humanizer-ru/)** | Turns robotic AI text into natural, living Russian: strips bureaucratese, fixes rhythm, adds an authorial voice. Good writing passes AI-detectors as a side effect, not as the goal. | copywriters, marketers, writers — anyone producing Russian text with AI |
+| 💡 **[creativity](skills/creativity/)** | Forces Claude to find the non-obvious solution: bans the default, finds the contradiction (TRIZ), reframes the problem, collides distant domains. One best solution instead of "here are 5 options." | developers, PMs — anyone stuck on the "obvious" answer |
 
-## Установка
+> **Note:** `humanizer-ru` works on **Russian-language** text and its internal instructions are written in Russian by design. `creativity` is language-agnostic.
 
-Скиллы работают в **Claude Code** (CLI/IDE) и через **Claude API/Agent SDK**.
+## Installation
+
+The skills work in **Claude Code** (CLI/IDE) and through the **Claude API / Agent SDK**.
 
 ```bash
-# 1. Клонируй репозиторий
+# 1. Clone the repository
 git clone https://github.com/BislanB/claude-skills-ru.git
 
-# 2. Скопируй нужные скиллы в свою папку скиллов Claude Code
-#    (глобально для всех проектов)
+# 2. Copy the skills you want into your Claude Code skills folder
+#    (global — available in every project)
 cp -r claude-skills-ru/skills/humanizer-ru ~/.claude/skills/
 cp -r claude-skills-ru/skills/creativity   ~/.claude/skills/
 ```
 
-На Windows (PowerShell):
+On Windows (PowerShell):
 
 ```powershell
 Copy-Item -Recurse claude-skills-ru\skills\humanizer-ru $env:USERPROFILE\.claude\skills\
 Copy-Item -Recurse claude-skills-ru\skills\creativity   $env:USERPROFILE\.claude\skills\
 ```
 
-Или положи их в `.claude/skills/` внутри конкретного проекта — тогда скилл доступен только в нём.
+Or drop them into `.claude/skills/` inside a specific project to scope them to that project only.
 
-После этого Claude подхватит скилл автоматически по описанию, либо вызови вручную: `/humanizer-ru` или `/creativity`.
+Claude then picks the skill up automatically from its description, or you can invoke it explicitly: `/humanizer-ru` or `/creativity`.
 
-## Как пользоваться
+## Usage
 
 ### 🖋 humanizer-ru
 
 ```
-/humanizer-ru вставь сюда сухой ИИ-текст
+/humanizer-ru <paste your dry AI-generated Russian text here>
 ```
 
-Три режима (флаг `--mode`):
-- **rewrite** *(по умолчанию)* — переписывает текст, сохраняя смысл
-- **write** — пишет с нуля по теме
-- **audit** — показывает проблемы и маркеры ИИ без переписывания
+Three modes (`--mode` flag):
+- **rewrite** *(default)* — rewrites the text while preserving meaning
+- **write** — writes from scratch on a topic
+- **audit** — surfaces problems and AI markers without rewriting
 
-Плюс тональности (`--tone деловой|дружеский|экспертный|разговорный`) и форматы (`--format статья|пост|письмо|лендинг`).
+Plus tones (`--tone деловой|дружеский|экспертный|разговорный`) and formats (`--format статья|пост|письмо|лендинг`).
 
-**Под капотом:** принципы Норы Галь («Слово живое и мёртвое») и Максима Ильяхова («Пиши, сокращай») + понимание метрик, по которым работают детекторы (perplexity, burstiness). Подробности — в [references/detection-science.md](skills/humanizer-ru/references/detection-science.md).
+**Under the hood:** the principles of Nora Gal (*"The Word Living and Dead"*) and Maxim Ilyahov (*"Write, Cut"*) — two classics of Russian editorial style — combined with an understanding of the metrics AI-detectors actually use (perplexity, burstiness). Details in [references/detection-science.md](skills/humanizer-ru/references/detection-science.md).
 
 ### 💡 creativity
 
 ```
-/creativity API отдаёт ответ за 3 секунды, надо ускорить
+/creativity our API responds in 3 seconds, we need it faster
 ```
 
-Claude не вывалит «добавь кэш и CDN». Он забанит этот дефолт, найдёт противоречие, переформулирует задачу и предложит **одно** неочевидное решение — с инсайтом и честно названным компромиссом.
+Claude won't dump "add a cache and a CDN." It bans that default, finds the contradiction, reframes the problem, and proposes **one** non-obvious solution — with the insight and an honestly named trade-off.
 
-## Поддержать проект
+## Support this project
 
-Если скиллы экономят тебе время — поставь ⭐ и подумай о поддержке:
+If these skills save you time, drop a ⭐ and consider supporting:
 
-- ❤️ **[GitHub Sponsors](https://github.com/sponsors/BislanB)** — для зарубежной аудитории
-- 🚀 **[Boosty](https://boosty.to/neuromisha)** — для поддержки из России (работает с российскими картами)
+- ❤️ **[GitHub Sponsors](https://github.com/sponsors/BislanB)** — for international supporters
+- 🚀 **[Boosty](https://boosty.to/neuromisha)** — for supporters from Russia (works with Russian cards)
 
-Звезда репозитория — бесплатно, а мне помогает понять, что это нужно. Спасибо 🙌
+A star is free and tells me this is worth maintaining. Thanks 🙌
 
-## Контрибьют
+## Contributing
 
-Нашёл баг, есть идея паттерна или свой скилл — велкам. Читай [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a bug, have an idea for a pattern, or want to add your own skill? Welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Лицензия
+## License
 
-[MIT](LICENSE) — бери, используй, переделывай. Указание авторства приветствуется, но не обязательно.
-
----
-
-<sub>Сделано с заботой о живом языке и нестандартных решениях. Автор: [@BislanB](https://github.com/BislanB) · [@neuromisha](https://instagram.com/neuromisha)</sub>
+[MIT](LICENSE) — take it, use it, modify it. Attribution is appreciated but not required.
