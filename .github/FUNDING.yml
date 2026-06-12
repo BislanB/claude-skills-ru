@@ -2,5 +2,6 @@
 # GitHub Sponsors нужно сначала активировать: https://github.com/sponsors
 github: [BislanB]
 
-# Раскомментируй и впиши свои ссылки, если есть:
-# custom: ["https://boosty.to/neuromisha", "https://instagram.com/neuromisha"]
+# Boosty (работает с российскими картами).
+# ВАЖНО: проверь, что адрес ниже верный — поправь, если нужно.
+custom: ["https://boosty.to/neuromisha"]
